@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金鼎盛｜訂單後台</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <header class="admin-topbar">
+      <div>
+        <p class="admin-kicker">金鼎盛金紙藝品商行</p>
+        <h1>訂單後台</h1>
+      </div>
+      <div class="admin-actions">
+        <a class="admin-outline" href="https://front.jinding.tw">回到官網</a>
+        <button class="admin-outline hidden" id="logoutButton" type="button">登出</button>
+      </div>
+    </header>
+
+    <section class="login-panel" id="loginPanel">
+      <h2>後台登入</h2>
+      <p>登入後即可查看客人下單資料與更新訂單狀態。</p>
+      <form class="login-form" id="loginForm">
+        <label>
+          Email
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>
+          密碼
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="admin-primary" type="submit">登入</button>
+      </form>
+    </section>
+
+    <section class="admin-content hidden" id="ordersPanel">
+      <section class="filter-panel" aria-label="訂單篩選">
+        <input id="searchInput" type="search" placeholder="搜尋姓名、電話、商品、訂單編號">
+        <select id="statusFilter" aria-label="狀態篩選">
+          <option value="">全部狀態</option>
+          <option value="新訂單">新訂單</option>
+          <option value="已聯絡">已聯絡</option>
+          <option value="製作中">製作中</option>
+          <option value="已完成">已完成</option>
+          <option value="已取消">已取消</option>
+        </select>
+        <select id="productFilter" aria-label="商品篩選">
+          <option value="">全部商品</option>
+          <option value="一桶金">一桶金</option>
+          <option value="好神花">好神花</option>
+        </select>
+        <button class="admin-primary" id="refreshButton" type="button">重新整理</button>
+      </section>
+
+      <p class="order-count" id="orderCount">共 0 筆訂單</p>
+
+      <section class="order-list" id="ordersList" aria-label="訂單列表">
+        <article class="order-card empty-card">載入中...</article>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
